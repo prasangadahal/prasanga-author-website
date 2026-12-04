@@ -1,0 +1,918 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="QEVORANT - Web development and digital solutions. Build. Design. Innovate.">
+  <title>QEVORANT | Build. Design. Innovate.</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #07111f;
+      --bg2: #0b192b;
+      --card: #101f33;
+      --blue: #287bff;
+      --cyan: #00d4ff;
+      --white: #f4f8ff;
+      --muted: #9aabc0;
+      --border: rgba(255,255,255,.09);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--white);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .logo {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    .section {
+      padding: 100px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-title span {
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .section-title h2 {
+      font-size: clamp(30px, 5vw, 44px);
+      margin: 12px 0;
+    }
+
+    .section-title p {
+      color: var(--muted);
+      max-width: 600px;
+      margin: auto;
+    }
+
+    /* Navigation */
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(7,17,31,.88);
+      backdrop-filter: blur(15px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .logo span {
+      color: var(--cyan);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 14px;
+      transition: .3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--cyan);
+    }
+
+    .nav-btn, .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 7px;
+      background: linear-gradient(110deg, var(--blue), var(--cyan));
+      color: white;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: .3s;
+    }
+
+    .nav-btn:hover, .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(0,180,255,.2);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 27px;
+      cursor: pointer;
+    }
+
+    /* Hero */
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 130px 0 80px;
+      background:
+        radial-gradient(circle at 80% 35%, rgba(0,160,255,.15), transparent 35%),
+        radial-gradient(circle at 15% 80%, rgba(40,100,255,.12), transparent 35%);
+    }
+
+    .hero-content {
+      max-width: 780px;
+    }
+
+    .hero-label {
+      color: var(--cyan);
+      letter-spacing: 3px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 7vw, 76px);
+      line-height: 1.12;
+      margin-bottom: 25px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(100deg, var(--blue), var(--cyan));
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      max-width: 620px;
+      color: var(--muted);
+      font-size: 17px;
+      margin-bottom: 35px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .btn-outline {
+      display: inline-block;
+      padding: 11px 24px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      color: var(--white);
+      transition: .3s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    /* About */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 55px;
+      align-items: center;
+    }
+
+    .about-box {
+      min-height: 300px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background:
+        radial-gradient(circle at center, rgba(0,180,255,.17), transparent 60%),
+        var(--bg2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 30px;
+    }
+
+    .about-box h3 {
+      font-size: 38px;
+      letter-spacing: 4px;
+    }
+
+    .about-box span {
+      color: var(--cyan);
+    }
+
+    .about-text h2 {
+      font-size: 36px;
+      margin-bottom: 18px;
+    }
+
+    .about-text p {
+      color: var(--muted);
+      margin-bottom: 15px;
+    }
+
+    /* Services */
+
+    .services-grid, .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .service-card, .project-card, .process-card {
+      padding: 30px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      transition: .3s;
+    }
+
+    .service-card:hover, .project-card:hover, .process-card:hover {
+      transform: translateY(-7px);
+      border-color: rgba(0,212,255,.5);
+    }
+
+    .service-icon {
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: rgba(0,180,255,.12);
+      color: var(--cyan);
+      font-size: 25px;
+      margin-bottom: 22px;
+    }
+
+    .service-card h3, .project-card h3, .process-card h3 {
+      font-size: 20px;
+      margin-bottom: 12px;
+    }
+
+    .service-card p, .project-card p, .process-card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Projects */
+
+    .project-card {
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .project-visual {
+      height: 175px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #102c50, #075d87);
+      font-size: 35px;
+      font-weight: 700;
+      color: white;
+    }
+
+    .project-info {
+      padding: 25px;
+    }
+
+    .project-tag {
+      display: inline-block;
+      color: var(--cyan);
+      font-size: 11px;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    /* Process */
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .process-number {
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--cyan);
+      margin-bottom: 15px;
+    }
+
+    /* Contact */
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 45px;
+    }
+
+    .contact-info h3 {
+      font-size: 28px;
+      margin-bottom: 15px;
+    }
+
+    .contact-info p {
+      color: var(--muted);
+      margin-bottom: 25px;
+    }
+
+    .contact-detail {
+      padding: 17px 0;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+
+    .contact-detail strong {
+      display: block;
+      color: white;
+      margin-bottom: 5px;
+    }
+
+    .contact-form {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 32px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 13px;
+      color: #dce8f8;
+    }
+
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 14px;
+      background: #091729;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      color: white;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .form-group input:focus, .form-group textarea:focus {
+      border-color: var(--cyan);
+    }
+
+    .form-group textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    .contact-form button {
+      width: 100%;
+      font-size: 15px;
+    }
+
+    #formStatus {
+      margin-top: 15px;
+      font-size: 14px;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+
+    /* Footer */
+
+    footer {
+      padding: 30px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    footer .logo {
+      margin-bottom: 10px;
+      color: white;
+    }
+
+    /* Reveal animation */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(25px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+
+    @media (max-width: 850px) {
+      .nav-links {
+        position: absolute;
+        top: 76px;
+        left: 0;
+        width: 100%;
+        background: #091729;
+        display: none;
+        flex-direction: column;
+        padding: 25px;
+        gap: 22px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-btn {
+        display: none;
+      }
+
+      .about-grid, .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .services-grid, .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .process-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 550px) {
+      .section {
+        padding: 75px 0;
+      }
+
+      .services-grid, .projects-grid, .process-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .contact-form {
+        padding: 22px;
+      }
+
+      .hero h1 {
+        font-size: 43px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <nav class="container">
+      <a href="#home" class="logo">QEVORANT<span>.</span></a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <a href="#contact" class="nav-btn">Let's Talk</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-content reveal">
+        <div class="hero-label">WELCOME TO QEVORANT</div>
+        <h1>Build. Design.<br><span>Innovate.</span></h1>
+        <p>
+          We create modern websites and digital experiences that help
+          ideas grow into something extraordinary.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#projects" class="btn">Explore Projects</a>
+          <a href="#contact" class="btn-outline">Contact Us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="section" id="about">
+    <div class="container about-grid">
+      <div class="about-box reveal">
+        <div>
+          <h3>QEV<span>ORANT</span></h3>
+          <p>Building the Future</p>
+        </div>
+      </div>
+
+      <div class="about-text reveal">
+        <div class="hero-label">ABOUT QEVORANT</div>
+        <h2>Turning Ideas Into Digital Reality</h2>
+        <p>
+          QEVORANT is a web development and digital solutions brand
+          focused on building modern, useful, and attractive websites.
+        </p>
+        <p>
+          Our goal is to combine creativity, technology, and innovation
+          to create digital experiences that make a difference.
+        </p>
+        <a href="#contact" class="btn">Work With Us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="section" id="services">
+    <div class="container">
+      <div class="section-title reveal">
+        <span>What We Do</span>
+        <h2>Our Services</h2>
+        <p>Digital solutions designed to bring your ideas to life.</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card reveal">
+          <div class="service-icon">⌨</div>
+          <h3>Web Development</h3>
+          <p>Modern, responsive, and user-friendly websites built with web technologies.</p>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="service-icon">✦</div>
+          <h3>Web Design</h3>
+          <p>Clean and attractive designs that give visitors a better experience.</p>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="service-icon">▣</div>
+          <h3>Business Websites</h3>
+          <p>Professional websites to help businesses build their online presence.</p>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="service-icon">◈</div>
+          <h3>E-commerce Websites</h3>
+          <p>Online shopping experiences for displaying products and reaching customers.</p>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="service-icon">▤</div>
+          <h3>Portfolio Websites</h3>
+          <p>Personal websites to showcase skills, projects, and achievements.</p>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="service-icon">⚙</div>
+          <h3>Digital Solutions</h3>
+          <p>Useful digital tools and custom website features for different needs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section class="section" id="projects">
+    <div class="container">
+      <div class="section-title reveal">
+        <span>Our Work</span>
+        <h2>Featured Projects</h2>
+        <p>A look at the types of digital experiences we create.</p>
+      </div>
+
+      <div class="projects-grid">
+        <div class="project-card reveal">
+          <div class="project-visual">SHOP</div>
+          <div class="project-info">
+            <span class="project-tag">E-commerce</span>
+            <h3>Shopping Website</h3>
+            <p>A modern online shopping website concept with product displays.</p>
+          </div>
+        </div>
+
+        <div class="project-card reveal">
+          <div class="project-visual">BOOK</div>
+          <div class="project-info">
+            <span class="project-tag">Education</span>
+            <h3>School E-book Reader</h3>
+            <p>A digital reading experience designed for educational content.</p>
+          </div>
+        </div>
+
+        <div class="project-card reveal">
+          <div class="project-visual">WEB</div>
+          <div class="project-info">
+            <span class="project-tag">Portfolio</span>
+            <h3>Personal Portfolio</h3>
+            <p>A professional online space to present work, skills, and information.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="section" id="process">
+    <div class="container">
+      <div class="section-title reveal">
+        <span>How We Work</span>
+        <h2>Our Process</h2>
+        <p>A simple process for turning an idea into a website.</p>
+      </div>
+
+      <div class="process-grid">
+        <div class="process-card reveal">
+          <div class="process-number">01</div>
+          <h3>Discover</h3>
+          <p>Understand the idea, goals, and requirements.</p>
+        </div>
+
+        <div class="process-card reveal">
+          <div class="process-number">02</div>
+          <h3>Design</h3>
+          <p>Plan the layout and create the visual experience.</p>
+        </div>
+
+        <div class="process-card reveal">
+          <div class="process-number">03</div>
+          <h3>Develop</h3>
+          <p>Build the website and its required features.</p>
+        </div>
+
+        <div class="process-card reveal">
+          <div class="process-number">04</div>
+          <h3>Deliver</h3>
+          <p>Test the website and prepare it for launch.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="section-title reveal">
+        <span>Get In Touch</span>
+        <h2>Let's Build Something</h2>
+        <p>Have an idea or project? Send QEVORANT a message.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info reveal">
+          <h3>Contact QEVORANT</h3>
+          <p>
+            Tell us about your idea, project, or questions.
+            We would be happy to hear from you.
+          </p>
+
+          <div class="contact-detail">
+            <strong>Company Email</strong>
+            prasangadahal3@gmail.com
+          </div>
+
+          <div class="contact-detail">
+            <strong>Company</strong>
+            QEVORANT
+          </div>
+
+          <div class="contact-detail">
+            <strong>Slogan</strong>
+            Build. Design. Innovate.
+          </div>
+        </div>
+
+        <form class="contact-form reveal" id="contactForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Your Name</label>
+              <input type="text" id="name" name="name"
+                     placeholder="Enter your name" required>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Your Email</label>
+              <input type="email" id="email" name="email"
+                     placeholder="Enter your email" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" name="subject"
+                   placeholder="Message subject" required>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Your Message</label>
+            <textarea id="message" name="message"
+                      placeholder="Write your message here..." required></textarea>
+          </div>
+
+          <!-- Spam protection field -->
+          <input type="text" name="_honey"
+                 style="display:none" tabindex="-1" autocomplete="off">
+
+          <button type="submit" class="btn" id="submitBtn">
+            Send Message
+          </button>
+
+          <p id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="logo">QEVORANT<span>.</span></div>
+      <p>Build. Design. Innovate.</p>
+      <p style="margin-top:12px;">
+        © <span id="year"></span> QEVORANT. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // Company email receiving contact form messages
+    const CONTACT_EMAIL = "prasangadahal3@gmail.com";
+
+    // Mobile navigation
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("active");
+    });
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("active");
+      });
+    });
+
+    // Current year
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+    // Reveal animations
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach(element => {
+      observer.observe(element);
+    });
+
+    // Contact form submission
+    const contactForm = document.getElementById("contactForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const formStatus = document.getElementById("formStatus");
+
+    contactForm.addEventListener("submit", async function(event) {
+      event.preventDefault();
+
+      if (!contactForm.reportValidity()) {
+        return;
+      }
+
+      const originalButtonText = "Send Message";
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending...";
+      formStatus.textContent = "";
+      formStatus.style.color = "#9aabc0";
+
+      const formData = {
+        name: contactForm.elements["name"].value.trim(),
+        email: contactForm.elements["email"].value.trim(),
+        subject: contactForm.elements["subject"].value.trim(),
+        message: contactForm.elements["message"].value.trim(),
+        _subject: "QEVORANT Website: " +
+                  contactForm.elements["subject"].value.trim(),
+        _template: "table"
+      };
+
+      try {
+        const response = await fetch(
+          "https://formsubmit.co/ajax/" + CONTACT_EMAIL,
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Accept": "application/json"
+            },
+            body: JSON.stringify(formData)
+          }
+        );
+
+        const result = await response.json();
+
+        // FormSubmit may return success as a string or boolean.
+        const isSuccessful =
+          response.ok &&
+          String(result.success).toLowerCase() === "true";
+
+        if (isSuccessful) {
+          formStatus.textContent =
+            "Your message was submitted successfully!";
+          formStatus.style.color = "#42e6a4";
+          contactForm.reset();
+        } else {
+          formStatus.textContent =
+            result.message ||
+            "Message could not be sent. Please try again.";
+          formStatus.style.color = "#ff7777";
+        }
+
+      } catch (error) {
+        formStatus.textContent =
+          "Connection error. Please check your internet and try again.";
+        formStatus.style.color = "#ff7777";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalButtonText;
+      }
+    });
+  </script>
+
+</body>
+</html>
